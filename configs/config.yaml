@@ -1,0 +1,51 @@
+# Suggestly Configuration
+# Hybrid recommendation system settings
+
+# Model Configuration
+model:
+  cf:
+    algorithm: "implicit"  # Options: implicit, lightfm
+    epochs: 100
+    learning_rate: 0.01
+    loss: "als"  # Options: als, bpr
+    num_components: 50
+    regularization: 0.01
+  
+  content:
+    max_features: 1000
+    min_df: 2
+    max_df: 0.8
+    ngram_range: [1, 2]
+    stop_words: "english"
+  
+  hybrid:
+    alpha: 0.7  # Weight for CF (1-alpha for content)
+    min_interactions: 5  # Minimum user interactions for CF
+  
+  item_similarity:
+    method: "content"  # Options: content, cf_factors
+    n_neighbors: 20
+
+# Data Configuration
+data:
+  sample_size: 10000  # Number of users for sample data
+  items_per_user: 20  # Average items per user
+  categories: 10  # Number of product categories
+  tags_per_item: 5  # Average tags per item
+  
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  
+# Evaluation Configuration
+evaluation:
+  test_split: 0.2
+  metrics: ["precision@5", "precision@10", "recall@5", "recall@10", "coverage"]
+  
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  artifacts_dir: "artifacts"
